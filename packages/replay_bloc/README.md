@@ -111,7 +111,7 @@ class CounterBloc extends ReplayBloc<CounterEvent, int> {
 ## Using a ReplayBloc
 
 ```dart
-void main() {
+Future<void> main() async {
   // trigger a state change
   final bloc = CounterBloc()..add(CounterIncrementPressed());
 
@@ -134,7 +134,7 @@ void main() {
 If you wish to be able to use a `ReplayBloc` in conjunction with a different type of cubit like `HydratedBloc`, you can use the `ReplayBlocMixin`.
 
 ```dart
-sealed class CounterEvent with ReplayEvent {}
+sealed class CounterEvent extends ReplayEvent {}
 
 final class CounterIncrementPressed extends CounterEvent {}
 
